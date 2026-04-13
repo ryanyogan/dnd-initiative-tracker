@@ -1,0 +1,30 @@
+[project]
+name = "dnd-initiative-tracker"
+version = "0.1.0"
+description = "D&D Initiative Tracker -- by Dec"
+requires-python = ">=3.10"
+
+# no runtime dependencies -- this program only uses stuff built into Python!
+dependencies = []
+
+# this sets up the "dnd-tracker" command so you can run it from the terminal
+[project.scripts]
+dnd-tracker = "dnd_tracker.initiative_tracker:main"
+
+# dev dependencies -- things you only need when working on the project, not to run it
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+# uv settings -- package = true means "install this project itself" when you run uv sync
+[tool.uv]
+package = true
+
+# tells setuptools to look inside src/ for packages
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# pytest config -- look for tests in the tests/ folder
+[tool.pytest.ini_options]
+testpaths = ["tests"]
